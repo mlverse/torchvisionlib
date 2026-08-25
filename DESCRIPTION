@@ -5,6 +5,8 @@ Authors@R: c(
     person("Daniel", "Falbel", , "daniel@rstudio.com", role = "aut"),
     person("Tomasz", "Kalinowski", , "tomasz@posit.co", role = c("ctb", "cre")),
     person("Derrick", "Richard", email = "derrickrds@gmail.com", role = c("ctb")),
+    person("Srishti", "Dutta", email = "srishti.dutta1111@gmail.com", role = c("ctb")),
+    person("Christophe", "Regouby", email = "christophe.regouby@free.fr", role = c("ctb")),
     person(, "RStudio", role = "cph")
   )
 Description: Implements additional operators for computer vision models,
