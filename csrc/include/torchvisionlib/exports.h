@@ -38,6 +38,10 @@ TORCHVISIONLIB_API void* _vision_ops_roi_align (void* input, void* rois, double 
 TORCHVISIONLIB_API void* _vision_ops_roi_pool (void* input, void* rois, double spatial_scale, int64_t pooled_height, int64_t pooled_width);
 TORCHVISIONLIB_API void* _vision_read_jpeg (void* fpath);
 TORCHVISIONLIB_API void* _vision_read_jpeg_float (void* fpath);
+TORCHVISIONLIB_API void* _vision_read_png (void* fpath, int64_t mode);
+TORCHVISIONLIB_API void* _vision_read_image (void* fpath, int64_t mode);
+TORCHVISIONLIB_API void* _vision_encode_jpeg (void* data, int64_t quality);
+TORCHVISIONLIB_API void* _vision_encode_png (void* data, int64_t compression_level);
 TORCHVISIONLIB_API void _delete_tensor_pair (void* x);
 TORCHVISIONLIB_API void* _tensor_pair_get_first (void* x);
 TORCHVISIONLIB_API void* _tensor_pair_get_second (void* x);
@@ -98,10 +102,30 @@ inline void* vision_read_jpeg_float (void* fpath) {
   host_exception_handler();
   return ret;
 }
+inline void* vision_read_png (void* fpath, int64_t mode) {
+  auto ret =  _vision_read_png(fpath, mode);
+  host_exception_handler();
+  return ret;
+}
+inline void* vision_read_image (void* fpath, int64_t mode) {
+  auto ret =  _vision_read_image(fpath, mode);
+  host_exception_handler();
+  return ret;
+}
+inline void* vision_encode_jpeg (void* data, int64_t quality) {
+  auto ret =  _vision_encode_jpeg(data, quality);
+  host_exception_handler();
+  return ret;
+}
+inline void* vision_encode_png (void* data, int64_t compression_level) {
+  auto ret =  _vision_encode_png(data, compression_level);
+  host_exception_handler();
+  return ret;
+}
 inline void delete_tensor_pair (void* x) {
    _delete_tensor_pair(x);
   host_exception_handler();
-
+  
 }
 inline void* tensor_pair_get_first (void* x) {
   auto ret =  _tensor_pair_get_first(x);

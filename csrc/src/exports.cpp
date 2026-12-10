@@ -91,12 +91,40 @@ TORCHVISIONLIB_API void* _vision_read_jpeg_float (void* fpath) {
   } TORCHVISIONLIB_HANDLE_EXCEPTION
   return (void*) NULL;
 }
+torch::Tensor vision_read_png (std::string fpath, int64_t mode);
+TORCHVISIONLIB_API void* _vision_read_png (void* fpath, int64_t mode) {
+  try {
+    return  make_raw::Tensor(vision_read_png(from_raw::string(fpath), mode));
+  } TORCHVISIONLIB_HANDLE_EXCEPTION
+  return (void*) NULL;
+}
+torch::Tensor vision_read_image (std::string fpath, int64_t mode);
+TORCHVISIONLIB_API void* _vision_read_image (void* fpath, int64_t mode) {
+  try {
+    return  make_raw::Tensor(vision_read_image(from_raw::string(fpath), mode));
+  } TORCHVISIONLIB_HANDLE_EXCEPTION
+  return (void*) NULL;
+}
+torch::Tensor vision_encode_jpeg (torch::Tensor data, int64_t quality);
+TORCHVISIONLIB_API void* _vision_encode_jpeg (void* data, int64_t quality) {
+  try {
+    return  make_raw::Tensor(vision_encode_jpeg(from_raw::Tensor(data), quality));
+  } TORCHVISIONLIB_HANDLE_EXCEPTION
+  return (void*) NULL;
+}
+torch::Tensor vision_encode_png (torch::Tensor data, int64_t compression_level);
+TORCHVISIONLIB_API void* _vision_encode_png (void* data, int64_t compression_level) {
+  try {
+    return  make_raw::Tensor(vision_encode_png(from_raw::Tensor(data), compression_level));
+  } TORCHVISIONLIB_HANDLE_EXCEPTION
+  return (void*) NULL;
+}
 void delete_tensor_pair (void* x);
 TORCHVISIONLIB_API void _delete_tensor_pair (void* x) {
   try {
      (delete_tensor_pair(x));
   } TORCHVISIONLIB_HANDLE_EXCEPTION
-
+  
 }
 torch::Tensor tensor_pair_get_first (tensor_pair x);
 TORCHVISIONLIB_API void* _tensor_pair_get_first (void* x) {

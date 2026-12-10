@@ -179,6 +179,54 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// rcpp_vision_read_png
+torch::Tensor rcpp_vision_read_png(torch::string fpath, int64_t mode);
+RcppExport SEXP _torchvisionlib_rcpp_vision_read_png(SEXP fpathSEXP, SEXP modeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< torch::string >::type fpath(fpathSEXP);
+    Rcpp::traits::input_parameter< int64_t >::type mode(modeSEXP);
+    rcpp_result_gen = Rcpp::wrap(rcpp_vision_read_png(fpath, mode));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rcpp_vision_read_image
+torch::Tensor rcpp_vision_read_image(torch::string fpath, int64_t mode);
+RcppExport SEXP _torchvisionlib_rcpp_vision_read_image(SEXP fpathSEXP, SEXP modeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< torch::string >::type fpath(fpathSEXP);
+    Rcpp::traits::input_parameter< int64_t >::type mode(modeSEXP);
+    rcpp_result_gen = Rcpp::wrap(rcpp_vision_read_image(fpath, mode));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rcpp_vision_encode_jpeg
+torch::Tensor rcpp_vision_encode_jpeg(torch::Tensor data, int64_t quality);
+RcppExport SEXP _torchvisionlib_rcpp_vision_encode_jpeg(SEXP dataSEXP, SEXP qualitySEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< torch::Tensor >::type data(dataSEXP);
+    Rcpp::traits::input_parameter< int64_t >::type quality(qualitySEXP);
+    rcpp_result_gen = Rcpp::wrap(rcpp_vision_encode_jpeg(data, quality));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rcpp_vision_encode_png
+torch::Tensor rcpp_vision_encode_png(torch::Tensor data, int64_t compression_level);
+RcppExport SEXP _torchvisionlib_rcpp_vision_encode_png(SEXP dataSEXP, SEXP compression_levelSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< torch::Tensor >::type data(dataSEXP);
+    Rcpp::traits::input_parameter< int64_t >::type compression_level(compression_levelSEXP);
+    rcpp_result_gen = Rcpp::wrap(rcpp_vision_encode_png(data, compression_level));
+    return rcpp_result_gen;
+END_RCPP
+}
 // rcpp_delete_tensor_pair
 void rcpp_delete_tensor_pair(void* x);
 RcppExport SEXP _torchvisionlib_rcpp_delete_tensor_pair(SEXP xSEXP) {
@@ -224,6 +272,10 @@ static const R_CallMethodDef CallEntries[] = {
     {"_torchvisionlib_rcpp_vision_ops_roi_pool", (DL_FUNC) &_torchvisionlib_rcpp_vision_ops_roi_pool, 5},
     {"_torchvisionlib_rcpp_vision_read_jpeg", (DL_FUNC) &_torchvisionlib_rcpp_vision_read_jpeg, 1},
     {"_torchvisionlib_rcpp_vision_read_jpeg_float", (DL_FUNC) &_torchvisionlib_rcpp_vision_read_jpeg_float, 1},
+    {"_torchvisionlib_rcpp_vision_read_png", (DL_FUNC) &_torchvisionlib_rcpp_vision_read_png, 2},
+    {"_torchvisionlib_rcpp_vision_read_image", (DL_FUNC) &_torchvisionlib_rcpp_vision_read_image, 2},
+    {"_torchvisionlib_rcpp_vision_encode_jpeg", (DL_FUNC) &_torchvisionlib_rcpp_vision_encode_jpeg, 2},
+    {"_torchvisionlib_rcpp_vision_encode_png", (DL_FUNC) &_torchvisionlib_rcpp_vision_encode_png, 2},
     {"_torchvisionlib_rcpp_delete_tensor_pair", (DL_FUNC) &_torchvisionlib_rcpp_delete_tensor_pair, 1},
     {"_torchvisionlib_rcpp_tensor_pair_get_first", (DL_FUNC) &_torchvisionlib_rcpp_tensor_pair_get_first, 1},
     {"_torchvisionlib_rcpp_tensor_pair_get_second", (DL_FUNC) &_torchvisionlib_rcpp_tensor_pair_get_second, 1},

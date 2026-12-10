@@ -5,6 +5,11 @@
 #include <torch/torch.h>
 #include <torchvision/ops/ops.h>
 #include <torchvision/io/image/cpu/decode_jpeg.h>
+#include <torchvision/io/image/cpu/decode_png.h>
+#include <torchvision/io/image/cpu/decode_image.h>
+#include <torchvision/io/image/cpu/encode_jpeg.h>
+#include <torchvision/io/image/cpu/encode_png.h>
+#include <torchvision/io/image/common.h>
 #include <torchvisionlib/torchvisionlib.h>
 #include <torchvisionlib/torchvisionlib_types.h>
 #include "ops/ms_deform_attn/ms_deform_attn.h"
@@ -185,4 +190,42 @@ torch::Tensor vision_read_jpeg(std::string fpath) {
 torch::Tensor vision_read_jpeg_float(std::string fpath) {
   auto ten = vision_read_jpeg(fpath);
   return ten.to(torch::kFloat32).div_(255);
+}
+
+// [[torch::export]]
+torch::Tensor vision_read_png(std::string fpath, int64_t mode = 0) {
+  std::ifstream file(fpath, std::ios::binary | std::ios::ate);
+  std::streamsize size = file.tellg();
+  file.seekg(0, std::ios::beg);
+  std::vector<char> buffer(size);
+  if (!file.read(buffer.data(), size))
+    throw std::runtime_error("Error reading file: " + fpath);
+  auto data = torch::from_blob(buffer.data(), {size}, torch::kByte);
+  auto img = vision::image::decode_png(
+    data, static_cast<vision::image::ImageReadMode>(mode));
+  return img.to(torch::kFloat32).div_(255);
+}
+
+// [[torch::export]]
+torch::Tensor vision_read_image(std::string fpath, int64_t mode = 0) {
+  std::ifstream file(fpath, std::ios::binary | std::ios::ate);
+  std::streamsize size = file.tellg();
+  file.seekg(0, std::ios::beg);
+  std::vector<char> buffer(size);
+  if (!file.read(buffer.data(), size))
+    throw std::runtime_error("Error reading file: " + fpath);
+  auto data = torch::from_blob(buffer.data(), {size}, torch::kByte);
+  auto img = vision::image::decode_image(
+    data, static_cast<vision::image::ImageReadMode>(mode));
+  return img.to(torch::kFloat32).div_(255);
+}
+
+// [[torch::export]]
+torch::Tensor vision_encode_jpeg(torch::Tensor data, int64_t quality) {
+  return vision::image::encode_jpeg(data, quality);
+}
+
+// [[torch::export]]
+torch::Tensor vision_encode_png(torch::Tensor data, int64_t compression_level) {
+  return vision::image::encode_png(data, compression_level);
 }
