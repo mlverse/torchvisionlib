@@ -45,6 +45,22 @@ rcpp_vision_read_jpeg_float <- function(fpath) {
     .Call('_torchvisionlib_rcpp_vision_read_jpeg_float', PACKAGE = 'torchvisionlib', fpath)
 }
 
+rcpp_vision_read_png <- function(fpath, mode) {
+    .Call('_torchvisionlib_rcpp_vision_read_png', PACKAGE = 'torchvisionlib', fpath, mode)
+}
+
+rcpp_vision_read_image <- function(fpath, mode) {
+    .Call('_torchvisionlib_rcpp_vision_read_image', PACKAGE = 'torchvisionlib', fpath, mode)
+}
+
+rcpp_vision_encode_jpeg <- function(data, quality) {
+    .Call('_torchvisionlib_rcpp_vision_encode_jpeg', PACKAGE = 'torchvisionlib', data, quality)
+}
+
+rcpp_vision_encode_png <- function(data, compression_level) {
+    .Call('_torchvisionlib_rcpp_vision_encode_png', PACKAGE = 'torchvisionlib', data, compression_level)
+}
+
 rcpp_delete_tensor_pair <- function(x) {
     invisible(.Call('_torchvisionlib_rcpp_delete_tensor_pair', PACKAGE = 'torchvisionlib', x))
 }
