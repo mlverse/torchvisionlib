@@ -1,5 +1,7 @@
 # torchvisionlib (development version)
 
+- Bumped vendored pytorch/vision from v0.23.0 to v0.29.2.
+
 - Added `ops_roi_align_rotated()`, a CPU implementation of RoI align pooling
   for rotated proposals (matching the mmcv `roi_align_rotated` operator). (@DerrickUnleashed, #36)
 
