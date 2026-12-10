@@ -14,6 +14,10 @@ torch::Tensor rcpp_vision_ops_roi_align (torch::Tensor input, torch::Tensor rois
 torchvisionlib::tensor_pair rcpp_vision_ops_roi_pool (torch::Tensor input, torch::Tensor rois, double spatial_scale, int64_t pooled_height, int64_t pooled_width);
 torch::Tensor rcpp_vision_read_jpeg (torch::string fpath);
 torch::Tensor rcpp_vision_read_jpeg_float (torch::string fpath);
+torch::Tensor rcpp_vision_read_png (torch::string fpath, int64_t mode);
+torch::Tensor rcpp_vision_read_image (torch::string fpath, int64_t mode);
+torch::Tensor rcpp_vision_encode_jpeg (torch::Tensor data, int64_t quality);
+torch::Tensor rcpp_vision_encode_png (torch::Tensor data, int64_t compression_level);
 void rcpp_delete_tensor_pair (void* x);
 torch::Tensor rcpp_tensor_pair_get_first (torchvisionlib::tensor_pair x);
 torch::Tensor rcpp_tensor_pair_get_second (torchvisionlib::tensor_pair x);

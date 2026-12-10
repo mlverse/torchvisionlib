@@ -62,3 +62,59 @@ test_that("ps roi align works", {
     tolerance = 1e-4
   )
 })
+
+test_that("ops_roi_align returns correct shape", {
+  skip_if_not(torchvisionlib_is_installed())
+  input <- torch::torch_rand(2, 3, 10, 10)
+  rois <- torch::torch_tensor(matrix(c(1, 0, 0, 5, 5,
+                                       2, 2, 2, 8, 8), nrow = 2, byrow = TRUE))
+  out <- ops_roi_align(input, rois, output_size = c(3, 3))
+  expect_tensor_shape(out, c(2L, 3L, 3L, 3L))
+})
+
+test_that("ops_roi_align handles List input", {
+  skip_if_not(torchvisionlib_is_installed())
+  input <- torch::torch_rand(2, 3, 10, 10)
+  boxes <- list(
+    torch::torch_tensor(matrix(c(0, 0, 5, 5), nrow = 1)),
+    torch::torch_tensor(matrix(c(2, 2, 8, 8), nrow = 1))
+  )
+  out <- ops_roi_align(input, boxes, output_size = c(3, 3))
+  expect_tensor_shape(out, c(2L, 3L, 3L, 3L))
+})
+
+test_that("ops_roi_align handles empty rois", {
+  skip_if_not(torchvisionlib_is_installed())
+  input <- torch::torch_rand(1, 3, 10, 10)
+  rois <- torch::torch_zeros(0, 5)
+  out <- ops_roi_align(input, rois, output_size = c(3, 3))
+  expect_equal(out$shape[1], 0L)
+})
+
+test_that("ops_roi_pool returns correct shape", {
+  skip_if_not(torchvisionlib_is_installed())
+  input <- torch::torch_rand(2, 3, 10, 10)
+  rois <- torch::torch_tensor(matrix(c(1, 0, 0, 5, 5,
+                                       2, 2, 2, 8, 8), nrow = 2, byrow = TRUE))
+  out <- ops_roi_pool(input, rois, output_size = c(3, 3))
+  expect_tensor_shape(out, c(2L, 3L, 3L, 3L))
+})
+
+test_that("ops_roi_pool handles empty rois", {
+  skip_if_not(torchvisionlib_is_installed())
+  input <- torch::torch_rand(1, 3, 10, 10)
+  rois <- torch::torch_zeros(0, 5)
+  out <- ops_roi_pool(input, rois, output_size = c(3, 3))
+  expect_equal(out$shape[1], 0L)
+})
+
+test_that("ops_ps_roi_pool returns correct shape", {
+  skip_if_not(torchvisionlib_is_installed())
+  # ps_roi_pool requires C = output_h * output_w * k_channels
+  # use 1x1 output with 3 channels: C = 3
+  input <- torch::torch_rand(2, 3, 10, 10)
+  rois <- torch::torch_tensor(matrix(c(1, 0, 0, 5, 5,
+                                       2, 2, 2, 8, 8), nrow = 2, byrow = TRUE))
+  out <- ops_ps_roi_pool(input, rois, output_size = c(1, 1))
+  expect_tensor_shape(out, c(2L, 3L, 1L, 1L))
+})

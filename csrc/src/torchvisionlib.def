@@ -14,6 +14,10 @@ EXPORTS
   _vision_ops_roi_pool
   _vision_read_jpeg
   _vision_read_jpeg_float
+  _vision_read_png
+  _vision_read_image
+  _vision_encode_jpeg
+  _vision_encode_png
   _delete_tensor_pair
   _tensor_pair_get_first
   _tensor_pair_get_second

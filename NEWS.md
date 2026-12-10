@@ -1,5 +1,20 @@
 # torchvisionlib (development version)
 
+- Added `ops_roi_align()` and `nn_roi_align()` for Region of Interest align
+  pooling, as described in Mask R-CNN.
+
+- Added `ops_roi_pool()` and `nn_roi_pool()` for Region of Interest max
+  pooling, as described in Fast R-CNN.
+
+- Added `ops_ps_roi_pool()` and `nn_ps_roi_pool()` for Position-Sensitive
+  Region of Interest pooling, as described in R-FCN.
+
+- Added `vision_read_png()` and  `vision_read_image()` to decode PNG, resp autodetect JPEG or PNG files into
+  float32 CHW tensors with values in [0, 1].
+
+- Added `vision_encode_jpeg()` and `vision_encode_png()` to encode uint8 CHW
+  tensors as JPEG or PNG byte tensors. Both are CPU-only.
+
 - Bumped vendored pytorch/vision from v0.23.0 to v0.29.2.
 
 - Added `ops_roi_align_rotated()`, a CPU implementation of RoI align pooling
