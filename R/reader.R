@@ -16,13 +16,13 @@ vision_read_jpeg <- function(path) {
 
 #' Read a PNG image into a float tensor
 #'
-#' Decodes a PNG file and returns a float32 CHW tensor with values in [0, 1].
+#' Decodes a PNG file and returns a float32 CHW tensor with values in `[0, 1]`.
 #'
 #' @param path Path to the PNG file.
 #' @param mode Read mode: one of `"unchanged"`, `"gray"`, `"gray_alpha"`,
 #'   `"rgb"`, `"rgb_alpha"`. Default: `"unchanged"`.
 #'
-#' @returns `Tensor[C, H, W]` float32 with values in [0, 1].
+#' @returns `Tensor[C, H, W]` float32 with values in `[0, 1]`.
 #'
 #' @export
 vision_read_png <- function(path, mode = "unchanged") {
@@ -32,13 +32,13 @@ vision_read_png <- function(path, mode = "unchanged") {
 #' Read an image file (JPEG or PNG) into a float tensor
 #'
 #' Auto-detects the image format and returns a float32 CHW tensor with
-#' values in [0, 1].
+#' values in `[0, 1]`.
 #'
 #' @param path Path to the image file (JPEG or PNG).
 #' @param mode Read mode: one of `"unchanged"`, `"gray"`, `"gray_alpha"`,
 #'   `"rgb"`, `"rgb_alpha"`. Default: `"unchanged"`.
 #'
-#' @returns `Tensor[C, H, W]` float32 with values in [0, 1].
+#' @returns `Tensor[C, H, W]` float32 with values in `[0, 1]`.
 #'
 #' @export
 vision_read_image <- function(path, mode = "unchanged") {
