@@ -48,6 +48,22 @@ torch::Tensor rcpp_vision_read_jpeg_float (torch::string fpath) {
   return  vision_read_jpeg_float(fpath.get());
 }
 // [[Rcpp::export]]
+torch::Tensor rcpp_vision_read_png (torch::string fpath, int64_t mode) {
+  return  vision_read_png(fpath.get(), mode);
+}
+// [[Rcpp::export]]
+torch::Tensor rcpp_vision_read_image (torch::string fpath, int64_t mode) {
+  return  vision_read_image(fpath.get(), mode);
+}
+// [[Rcpp::export]]
+torch::Tensor rcpp_vision_encode_jpeg (torch::Tensor data, int64_t quality) {
+  return  vision_encode_jpeg(data.get(), quality);
+}
+// [[Rcpp::export]]
+torch::Tensor rcpp_vision_encode_png (torch::Tensor data, int64_t compression_level) {
+  return  vision_encode_png(data.get(), compression_level);
+}
+// [[Rcpp::export]]
 void rcpp_delete_tensor_pair (void* x) {
    delete_tensor_pair(x);
 }

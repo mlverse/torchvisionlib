@@ -345,3 +345,176 @@ nn_roi_align_rotated <- torch::nn_module(
 )
 
 
+#' Region of Interest (RoI) Align operator
+#'
+#' Performs Region of Interest (RoI) Align operator with average pooling,
+#' as described in [Mask R-CNN](https://arxiv.org/abs/1703.06870).
+#'
+#' @param input (`Tensor[N, C, H, W]`): The input tensor, i.e. a batch with `N` elements.
+#'   Each element contains `C` feature maps of dimensions `H x W`.
+#' @param rois (`Tensor[K, 5]` or `List[Tensor[L, 4]]`): the box coordinates in
+#'   (x1, y1, x2, y2) format where the regions will be taken from.
+#'   If a single Tensor is passed, the first column should contain the index of
+#'   the corresponding element in the batch (1-based). If a list of Tensors is
+#'   passed, each Tensor will correspond to the boxes for an element in the batch.
+#' @param output_size (int or `Tuple[int, int]`): the size of the output (in bins or
+#'   pixels) after the pooling is performed, as (height, width).
+#' @param spatial_scale (float): a scaling factor that maps the box coordinates to
+#'   the input coordinates. For example, if your boxes are defined on a 224x224
+#'   image and your input is a 112x112 feature map, set this to 0.5. Default: 1.
+#' @param sampling_ratio (int): number of sampling points in the interpolation grid
+#'   used to compute the output value of each pooled output bin. If `> 0`, then
+#'   exactly `sampling_ratio x sampling_ratio` sampling points per bin are used.
+#'   If `<= 0`, an adaptive number of grid points is used. Default: -1.
+#' @param aligned (bool): if `TRUE` (default), the aligned implementation is used
+#'   (results are shifted by -0.5 before interpolation). If `FALSE`, the legacy
+#'   implementation is used.
+#'
+#' @returns `Tensor[K, C, output_height, output_width]`: the pooled features.
+#'
+#' @examples
+#' if (torchvisionlib_is_installed()) {
+#'   library(torch)
+#'   input <- torch_randn(2, 3, 10, 10)
+#'   rois <- torch_tensor(matrix(c(1, 0, 0, 5, 5), nrow = 1))
+#'   ops_roi_align(input, rois, output_size = c(3, 3))
+#' }
+#'
+#' @family ops
+#' @export
+ops_roi_align <- function(input, rois, output_size, spatial_scale = 1,
+                          sampling_ratio = -1, aligned = TRUE) {
+  output_size <- .pair(output_size)
+  if (!inherits(rois, "torch_tensor")) {
+    rois <- convert_boxes_to_roi_format(rois)
+  }
+  rois[, 1] <- rois[, 1] - 1
+  rcpp_vision_ops_roi_align(input, rois, spatial_scale, output_size[1],
+                            output_size[2], sampling_ratio, aligned)
+}
+
+
+#' @describeIn ops_roi_align The [torch::nn_module()] wrapper for [ops_roi_align()].
+#' @export
+nn_roi_align <- torch::nn_module(
+  initialize = function(output_size, spatial_scale = 1, sampling_ratio = -1,
+                        aligned = TRUE) {
+    self$output_size <- output_size
+    self$spatial_scale <- spatial_scale
+    self$sampling_ratio <- sampling_ratio
+    self$aligned <- aligned
+  },
+  forward = function(input, rois) {
+    ops_roi_align(input, rois, self$output_size, self$spatial_scale,
+                  self$sampling_ratio, self$aligned)
+  }
+)
+
+
+#' Region of Interest (RoI) Pool operator
+#'
+#' Performs Region of Interest (RoI) Pool operator described in
+#' [Fast R-CNN](https://arxiv.org/abs/1504.08083).
+#'
+#' @param input (`Tensor[N, C, H, W]`): The input tensor, i.e. a batch with `N` elements.
+#'   Each element contains `C` feature maps of dimensions `H x W`.
+#' @param rois (`Tensor[K, 5]` or `List[Tensor[L, 4]]`): the box coordinates in
+#'   (x1, y1, x2, y2) format where the regions will be taken from.
+#'   If a single Tensor is passed, the first column should contain the index of
+#'   the corresponding element in the batch (1-based). If a list of Tensors is
+#'   passed, each Tensor will correspond to the boxes for an element in the batch.
+#' @param output_size (int or `Tuple[int, int]`): the size of the output (in bins or
+#'   pixels) after the pooling is performed, as (height, width).
+#' @param spatial_scale (float): a scaling factor that maps the box coordinates to
+#'   the input coordinates. Default: 1.
+#'
+#' @returns `Tensor[K, C, output_height, output_width]`: the pooled features.
+#'
+#' @examples
+#' if (torchvisionlib_is_installed()) {
+#'   library(torch)
+#'   input <- torch_randn(2, 3, 10, 10)
+#'   rois <- torch_tensor(matrix(c(1, 0, 0, 5, 5), nrow = 1))
+#'   ops_roi_pool(input, rois, output_size = c(3, 3))
+#' }
+#'
+#' @family ops
+#' @export
+ops_roi_pool <- function(input, rois, output_size, spatial_scale = 1) {
+  output_size <- .pair(output_size)
+  if (!inherits(rois, "torch_tensor")) {
+    rois <- convert_boxes_to_roi_format(rois)
+  }
+  rois[, 1] <- rois[, 1] - 1
+  out <- rcpp_vision_ops_roi_pool(input, rois, spatial_scale, output_size[1],
+                                  output_size[2])
+  out[[1]]
+}
+
+
+#' @describeIn ops_roi_pool The [torch::nn_module()] wrapper for [ops_roi_pool()].
+#' @export
+nn_roi_pool <- torch::nn_module(
+  initialize = function(output_size, spatial_scale = 1) {
+    self$output_size <- output_size
+    self$spatial_scale <- spatial_scale
+  },
+  forward = function(input, rois) {
+    ops_roi_pool(input, rois, self$output_size, self$spatial_scale)
+  }
+)
+
+
+#' Position-Sensitive Region of Interest (RoI) Pool operator
+#'
+#' Performs Position-Sensitive Region of Interest (RoI) Pool operator described in
+#' [R-FCN](https://arxiv.org/abs/1605.06409).
+#'
+#' @param input (`Tensor[N, C, H, W]`): The input tensor. `C` must equal
+#'   `output_size[1] * output_size[2] * k` for some positive integer `k`.
+#' @param rois (`Tensor[K, 5]` or `List[Tensor[L, 4]]`): the box coordinates in
+#'   (x1, y1, x2, y2) format where the regions will be taken from.
+#'   If a single Tensor is passed, the first column should contain the index of
+#'   the corresponding element in the batch (1-based). If a list of Tensors is
+#'   passed, each Tensor will correspond to the boxes for an element in the batch.
+#' @param output_size (int or `Tuple[int, int]`): the size of the output (in bins or
+#'   pixels) after the pooling is performed, as (height, width).
+#' @param spatial_scale (float): a scaling factor that maps the box coordinates to
+#'   the input coordinates. Default: 1.
+#'
+#' @returns `Tensor[K, C / (output_size[1] * output_size[2]), output_size[1], output_size[2]]`:
+#'   the pooled features.
+#'
+#' @examples
+#' if (torchvisionlib_is_installed()) {
+#'   library(torch)
+#'   input <- torch_randn(2, 3, 10, 10)
+#'   rois <- torch_tensor(matrix(c(1, 0, 0, 5, 5), nrow = 1))
+#'   ops_ps_roi_pool(input, rois, output_size = c(1, 1))
+#' }
+#'
+#' @family ops
+#' @export
+ops_ps_roi_pool <- function(input, rois, output_size, spatial_scale = 1) {
+  output_size <- .pair(output_size)
+  if (!inherits(rois, "torch_tensor")) {
+    rois <- convert_boxes_to_roi_format(rois)
+  }
+  rois[, 1] <- rois[, 1] - 1
+  out <- rcpp_vision_ops_ps_roi_pool(input, rois, spatial_scale, output_size[1],
+                                     output_size[2])
+  out[[1]]
+}
+
+
+#' @describeIn ops_ps_roi_pool The [torch::nn_module()] wrapper for [ops_ps_roi_pool()].
+#' @export
+nn_ps_roi_pool <- torch::nn_module(
+  initialize = function(output_size, spatial_scale = 1) {
+    self$output_size <- output_size
+    self$spatial_scale <- spatial_scale
+  },
+  forward = function(input, rois) {
+    ops_ps_roi_pool(input, rois, self$output_size, self$spatial_scale)
+  }
+)
